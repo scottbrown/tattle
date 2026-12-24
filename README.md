@@ -195,6 +195,15 @@ A panic was chosen so that the caller can easily see where the error is
 coming from, without custom formatting or interpretation by tattle.  This
 may change in the future.
 
+## GitHub Actions lockfile
+
+Every action used by the workflows is pinned to a commit in `.github/workflows/actions.lock`, and the `verify-lockfile` workflow fails if it is out of date. After adding a workflow or changing a `uses:` line, regenerate it and commit both together:
+
+```sh
+gh extension install github/gh-actions-lock
+gh actions-lock
+```
+
 ## License
 
 MIT License.  See [LICENSE](LICENSE) for details.
